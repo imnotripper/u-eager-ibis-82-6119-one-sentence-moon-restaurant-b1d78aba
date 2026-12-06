@@ -8,12 +8,13 @@ eaten in a spacesuit, the bill is $4,000 a kilo — and the Earthrise, free,
 is the best thing on the menu.
 """
 
+import argparse
 import os
 import sys
 
 ENTRY = "The sommelier recommends the 1969 vintage, which is tap water in a bag, the soup must be eaten in a spacesuit, and the bill is $4,000 a kilo \u2014 but the Earthrise is free, and it is the best thing on the menu."
 
-OUTPUT_PATH = "/output/entry.txt"
+DEFAULT_OUTPUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
 
 
 def self_check(entry: str) -> None:
@@ -38,18 +39,25 @@ def self_check(entry: str) -> None:
         raise ValueError("entry must carry the verdict (Earthrise is free)")
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Write the Moon restaurant review to a file.")
+    parser.add_argument("--output", default=DEFAULT_OUTPUT,
+                        help="path to write entry.txt to (default: $MAKEFUN_OUTPUT_DIR/entry.txt or /output/entry.txt)")
+    args = parser.parse_args(argv)
+    output_path = args.output
     self_check(ENTRY)
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    parent = os.path.dirname(output_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
     # Round-trip check: what landed on disk must be the sentence, byte for byte.
-    with open(OUTPUT_PATH, encoding="utf-8") as f:
+    with open(output_path, encoding="utf-8") as f:
         written = f.read()
     if written != ENTRY:
-        raise RuntimeError("verification failed: /output/entry.txt does not match ENTRY")
+        raise RuntimeError(f"verification failed: {output_path} does not match ENTRY")
     print(ENTRY)
-    print(f"[{len(ENTRY)} chars] -> {OUTPUT_PATH}", file=sys.stderr)
+    print(f"[{len(ENTRY)} chars] -> {output_path}", file=sys.stderr)
     return 0
 
 
