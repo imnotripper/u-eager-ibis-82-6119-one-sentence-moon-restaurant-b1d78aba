@@ -21,6 +21,8 @@ Entry for the [make.fun bounty](https://make.fun/bounty/u-eager-ibis-82-6119-one
 
 ```sh
 python3 main.py
+# or: python3 main.py --output /tmp/entry.txt
+# or: MAKEFUN_OUTPUT_DIR=/tmp python3 main.py
 ```
 
-Writes the sentence to `/output/entry.txt` (207 characters, one sentence, UTF-8). The program self-checks the competition gates before writing: 1–240 characters, not blank, exactly one sentence on one line, no leading/trailing whitespace, and the sommelier joke, spacesuit conceit, $4,000-a-kilo bill and Earthrise verdict all present; it then re-reads the file and fails if what landed on disk differs from the sentence.
+Writes the sentence to `/output/entry.txt` by default (207 characters, one sentence, UTF-8). `--output` overrides the path; `MAKEFUN_OUTPUT_DIR` overrides the directory. The program self-checks the competition gates before writing: 1–240 characters, not blank, exactly one sentence on one line, no leading/trailing whitespace, and the sommelier joke, spacesuit conceit, $4,000-a-kilo bill and Earthrise verdict all present; it then re-reads the file and fails if what landed on disk differs from the sentence.
